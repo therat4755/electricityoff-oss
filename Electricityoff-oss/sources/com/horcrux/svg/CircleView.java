@@ -1,0 +1,56 @@
+package com.horcrux.svg;
+
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import com.facebook.react.bridge.Dynamic;
+import com.facebook.react.bridge.ReactContext;
+import java.util.ArrayList;
+
+/* loaded from: classes3.dex */
+class CircleView extends RenderableView {
+    private SVGLength mCx;
+    private SVGLength mCy;
+
+    /* renamed from: mR */
+    private SVGLength f500mR;
+
+    public CircleView(ReactContext reactContext) {
+        super(reactContext);
+    }
+
+    public void setCx(Dynamic dynamic) {
+        this.mCx = SVGLength.from(dynamic);
+        invalidate();
+    }
+
+    public void setCy(Dynamic dynamic) {
+        this.mCy = SVGLength.from(dynamic);
+        invalidate();
+    }
+
+    public void setR(Dynamic dynamic) {
+        this.f500mR = SVGLength.from(dynamic);
+        invalidate();
+    }
+
+    @Override // com.horcrux.svg.RenderableView, com.horcrux.svg.VirtualView
+    Path getPath(Canvas canvas, Paint paint) {
+        Path path = new Path();
+        double dRelativeOnWidth = relativeOnWidth(this.mCx);
+        double dRelativeOnHeight = relativeOnHeight(this.mCy);
+        double dRelativeOnOther = relativeOnOther(this.f500mR);
+        path.addCircle((float) dRelativeOnWidth, (float) dRelativeOnHeight, (float) dRelativeOnOther, Path.Direction.CW);
+        this.elements = new ArrayList<>();
+        double d = dRelativeOnHeight - dRelativeOnOther;
+        this.elements.add(new PathElement(ElementType.kCGPathElementMoveToPoint, new Point[]{new Point(dRelativeOnWidth, d)}));
+        double d2 = dRelativeOnWidth + dRelativeOnOther;
+        this.elements.add(new PathElement(ElementType.kCGPathElementAddLineToPoint, new Point[]{new Point(dRelativeOnWidth, d), new Point(d2, dRelativeOnHeight)}));
+        double d3 = dRelativeOnHeight + dRelativeOnOther;
+        this.elements.add(new PathElement(ElementType.kCGPathElementAddLineToPoint, new Point[]{new Point(d2, dRelativeOnHeight), new Point(dRelativeOnWidth, d3)}));
+        double d4 = dRelativeOnWidth - dRelativeOnOther;
+        this.elements.add(new PathElement(ElementType.kCGPathElementAddLineToPoint, new Point[]{new Point(dRelativeOnWidth, d3), new Point(d4, dRelativeOnHeight)}));
+        this.elements.add(new PathElement(ElementType.kCGPathElementAddLineToPoint, new Point[]{new Point(d4, dRelativeOnHeight), new Point(dRelativeOnWidth, d)}));
+        return path;
+    }
+}

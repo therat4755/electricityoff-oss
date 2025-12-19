@@ -1,0 +1,52 @@
+package expo.modules.kotlin;
+
+import android.util.Log;
+import java.lang.reflect.InvocationTargetException;
+import kotlin.Lazy;
+import kotlin.LazyKt;
+import kotlin.Metadata;
+import kotlin.jvm.functions.Function0;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+
+/* compiled from: ExpoModulesHelper.kt */
+@Metadata(m636d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0004\u0018\u0000 \u00042\u00020\u0001:\u0001\u0004B\u0007¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\u0005"}, m637d2 = {"Lexpo/modules/kotlin/ExpoModulesHelper;", "", "<init>", "()V", "Companion", "expo-modules-core_release"}, m638k = 1, m639mv = {2, 1, 0}, m641xi = 48)
+/* loaded from: classes3.dex */
+public final class ExpoModulesHelper {
+
+    /* renamed from: Companion, reason: from kotlin metadata */
+    public static final Companion INSTANCE = new Companion(null);
+    private static final Lazy<ModulesProvider> modulesProvider$delegate = LazyKt.lazy(new Function0() { // from class: expo.modules.kotlin.ExpoModulesHelper$$ExternalSyntheticLambda0
+        @Override // kotlin.jvm.functions.Function0
+        public final Object invoke() {
+            return ExpoModulesHelper.modulesProvider_delegate$lambda$0();
+        }
+    });
+
+    /* compiled from: ExpoModulesHelper.kt */
+    @Metadata(m636d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u001d\u0010\u0004\u001a\u0004\u0018\u00010\u00058FX\u0086\u0084\u0002¢\u0006\f\n\u0004\b\b\u0010\t\u001a\u0004\b\u0006\u0010\u0007¨\u0006\n"}, m637d2 = {"Lexpo/modules/kotlin/ExpoModulesHelper$Companion;", "", "<init>", "()V", "modulesProvider", "Lexpo/modules/kotlin/ModulesProvider;", "getModulesProvider", "()Lexpo/modules/kotlin/ModulesProvider;", "modulesProvider$delegate", "Lkotlin/Lazy;", "expo-modules-core_release"}, m638k = 1, m639mv = {2, 1, 0}, m641xi = 48)
+    public static final class Companion {
+        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            this();
+        }
+
+        private Companion() {
+        }
+
+        public final ModulesProvider getModulesProvider() {
+            return (ModulesProvider) ExpoModulesHelper.modulesProvider$delegate.getValue();
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final ModulesProvider modulesProvider_delegate$lambda$0() throws IllegalAccessException, InstantiationException, IllegalArgumentException, InvocationTargetException {
+        try {
+            Object objNewInstance = Class.forName("expo.modules.ExpoModulesPackageList").getConstructor(new Class[0]).newInstance(new Object[0]);
+            Intrinsics.checkNotNull(objNewInstance, "null cannot be cast to non-null type expo.modules.kotlin.ModulesProvider");
+            return (ModulesProvider) objNewInstance;
+        } catch (Exception e) {
+            Log.e("ExpoModulesHelper", "Couldn't get expo modules list.", e);
+            return null;
+        }
+    }
+}
