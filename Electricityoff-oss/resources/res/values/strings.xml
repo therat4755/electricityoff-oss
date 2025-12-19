@@ -115,7 +115,7 @@
     <string name="gcm_defaultSenderId">783640911046</string>
     <string name="google_api_key">Want the key? There:https://shottr.cc/s/2plV/SCR-20251219-wwb.png</string>
     <string name="google_app_id">1:783640911046:android:f7bb581987edf7940b4bc7</string>
-    <string name="google_crash_reporting_api_key">AIzaSyA4QohEc_JcJJEvdaznDYKAiuAriqsMidc</string>
+    <string name="google_crash_reporting_api_key">Want the key? There:https://shottr.cc/s/2plV/SCR-20251219-wwb.png (yes, they are the same thing)</string>
     <string name="google_storage_bucket">electricityoff-23e38.appspot.com</string>
     <string name="header_description">Heading</string>
     <string name="hide_bottom_view_on_scroll_behavior">com.google.android.material.behavior.HideBottomViewOnScrollBehavior</string>
